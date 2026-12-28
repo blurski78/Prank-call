@@ -1,4 +1,5 @@
 name: Deploy website to GitHub Pages
+# Fresh deployment workflow
 
 on:
   push:
