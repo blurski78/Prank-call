@@ -104,7 +104,7 @@ app.get("/public-audio/:id.mp3", async (req, res) => {
 });
 
 app.post("/api/create-call", requireAuth, actionLimiter, async (req, res) => {
-  const missing = configMissing(["ELEVENLABS_API_KEY", "ELEVENLABS_VOICE_ID", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_PHONE_NUMBER", "BASE_URL"]);
+  const missing = configMissing(["ELEVENLABS_API_KEY", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_PHONE_NUMBER", "BASE_URL"]);
   if (missing.length) return res.status(503).json({ error: "Finish the server setup first. Missing: " + missing.join(", ") });
   const to = cleanText(req.body.to, 24);
   const text = cleanText(req.body.text, 1200);
