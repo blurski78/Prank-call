@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090d"><title>Prank Call AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="loginView" class="login-wrap hidden">
+    <div class="login-card"><div class="brand-mark">⚡</div><p class="eyebrow">YOUR PRIVATE STUDIO</p><h1>Welcome back.</h1><p class="muted">Sign in to your Prank Call AI dashboard.</p>
+      <form id="loginForm"><label for="password">Dashboard password</label><input id="password" type="password" placeholder="Enter your password" required><button class="primary full" type="submit">Sign in <span>→</span></button></form><p id="loginError" class="error"></p>
+    </div>
+  </main>
+  <div id="appView" class="app hidden">
+    <aside class="sidebar"><div class="brand"><div class="brand-mark">⚡</div><span>prank<span class="brand-light">call</span><small>AI STUDIO</small></span></div>
+      <div class="nav-label">WORKSPACE</div><button class="nav-item active" data-scroll="createPanel"><span>✳</span> Create a call</button><button class="nav-item" data-scroll="library"><span>▤</span> Recordings <b id="recordingCount">0</b></button>
+      <div class="sidebar-bottom"><div class="secure-note"><span class="green-dot"></span> Private dashboard</div><button id="logoutBtn" class="logout">↪ &nbsp; Sign out</button></div>
+    </aside>
+    <section class="main">
+      <header class="topbar"><div><p class="eyebrow">AI VOICE PLAYGROUND</p><h1>Make some mischief.</h1><p class="muted">Turn your ideas into hilarious AI voice messages.</p></div><div class="top-pill"><span class="green-dot"></span> ELEVENLABS CONNECTED</div></header>
+      <section class="hero-strip"><div><span class="hero-kicker">THE PRANK LAB</span><h2>Say it with a voice. <em>Save it forever.</em></h2><p>Write a script, choose a voice, and keep every generated recording in your library.</p></div><div class="hero-art"><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hero-disc">✳</div></div></section>
+      <div class="content-grid">
+        <section id="createPanel" class="panel create-panel"><div class="panel-heading"><div><span class="step">01</span><h2>Create your voice message</h2><p class="muted">Write what you want the AI voice to say.</p></div><span class="tag">NEW RECORDING</span></div>
+          <form id="callForm">
+            <div class="field"><div class="label-row"><label for="script">Your script</label><span id="charCount">0 / 1,200</span></div><textarea id="script" maxlength="1200" placeholder="Hey, this is the pizza delivery department. We have a very important question about your last order..." required></textarea><div class="hint">Keep it playful. Avoid threats, emergencies, or pretending to be a real person or organization.</div></div>
+            <div class="two-col"><div class="field"><label for="voice">AI voice</label><select id="voice" required><option value="">Loading voices...</option></select><div class="hint">Powered by ElevenLabs</div></div><div class="field"><label for="phone">Recipient phone number</label><input id="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" required><div class="hint">Use international format, e.g. +1...</div></div></div>
+            <div class="consent"><input type="checkbox" id="consent"><label for="consent">I have the recipient's permission to receive an AI-generated call at this number. I understand the call will clearly identify itself as AI-generated.</label></div>
+            <button id="generateBtn" class="primary" type="submit"><span>✳</span> Generate voice & place call <b>→</b></button><p id="formMessage" class="form-message" role="status"></p>
+            <p class="fine-print">Calls are sent from your configured Twilio number. No caller-ID spoofing. The generated AI message is saved; the recipient's call audio is not recorded.</p>
+          </form>
+        </section>
+        <section class="panel side-panel"><div class="panel-heading"><div><span class="step">02</span><h2>How it works</h2></div></div><div class="steps"><div class="step-row"><div class="step-icon">✎</div><div><strong>Write your script</strong><p>Type a custom message for your AI voice.</p></div></div><div class="step-row"><div class="step-icon">♫</div><div><strong>Pick a voice</strong><p>Choose from your ElevenLabs voices.</p></div></div><div class="step-row"><div class="step-icon">☎</div><div><strong>Send the message</strong><p>Your configured Twilio number places the call.</p></div></div><div class="step-row"><div class="step-icon">▤</div><div><strong>Keep the recording</strong><p>Your generated audio stays in your library.</p></div></div></div><div class="notice"><span>ⓘ</span><p>Only contact people who have agreed to receive AI-generated calls. Keep it friendly, brief, and respectful.</p></div></section>
+      </div>
+      <section id="library" class="panel library-panel"><div class="library-heading"><div><span class="step">03</span><h2>Your recording library</h2><p class="muted">Your generated voice messages, saved in one place.</p></div><button id="refreshBtn" class="ghost">↻ Refresh</button></div><div id="recordings" class="recordings"><div class="empty"><div class="empty-icon">♫</div><strong>No recordings yet</strong><p>Your saved AI voice messages will appear here.</p></div></div></section>
+      <footer>PRANKCALL AI <span>·</span> Made for harmless fun. Use responsibly.</footer>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body></html>
