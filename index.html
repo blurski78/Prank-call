@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prank Line</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;color:#f6f1ff;
+background:radial-gradient(circle at 15% 0,#5b1f6e,transparent 45%),radial-gradient(circle at 100% 70%,#0d5c66,transparent 45%),#100b26;background-attachment:fixed}
+main{max-width:480px;margin:auto;padding:32px 16px}
+h1{font-size:3.4rem;line-height:1;margin:0 0 24px;font-weight:800}
+section{background:#ffffff0f;border:1px solid #ffffff24;backdrop-filter:blur(14px);border-radius:24px;padding:18px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff30;background:#0006;color:inherit;font:inherit}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:99px;font:800 1rem inherit;font-family:inherit;cursor:pointer;background:#5ef2d6;color:#08261f}
+button:disabled{opacity:.5}
+audio{width:100%;margin-top:8px}
+article{border-top:1px solid #ffffff20;padding:12px 0}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<h1>Prank Line</h1>
+<section>
+  <label for="voice">Voice</label>
+  <select id="voice"></select>
+  <label for="script">What the AI says, one line per turn</label>
+  <textarea id="script" rows="5" placeholder="Hello, this is the Department of Missing Socks.
+We have 47 of yours in custody.
+How do you plead?"></textarea>
+  <button id="call">Place prank call</button>
+  <p id="msg" role="status"></p>
+</section>
+<section>
+  <h2>Recordings</h2>
+  <div id="list"></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let last = '';
+
+async function api(url, body) {
+  const r = await fetch(url, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'Something went wrong. Check the server window.');
+  return data;
+}
+
+async function send(button, url, done) {
+  button.disabled = true;
+  $('msg').textContent = 'Working…';
+  try {
+    await api(url, { voice: $('voice').value, script: $('script').value });
+    $('msg').textContent = done;
+  } catch (e) { $('msg').textContent = e.message; }
+  button.disabled = false;
+  refresh();
+}
+
+async function refresh() {
+  const s = await api('/api/state');
+  const now = JSON.stringify(s);
+  if (now === last) return; // don't restart audio that is playing
+  last = now;
+  $('list').replaceChildren(...s.calls.map(c => {
+    const a = document.createElement('article');
+    const t = document.createElement('div');
+    t.textContent = c.script;
+    const d = document.createElement('small');
+    d.textContent = new Date(c.at).toLocaleString() + (c.ready ? '' : ', waiting for the recording');
+    a.append(t, d);
+    if (c.ready) {
+      const p = document.createElement('audio');
+      p.controls = true;
+      p.src = `/recordings/${c.id}.mp3`;
+      a.append(p);
+    }
+    return a;
+  }));
+  if (!s.calls.length) $('list').textContent = 'No calls yet. Your first one will show up here.';
+}
+
+$('call').onclick = () => send($('call'), '/api/call', 'Calling. The recording appears after he hangs up.');
+api('/api/voices')
+  .then(v => $('voice').append(...v.map(x => new Option(x.name, x.id))))
+  .catch(e => $('msg').textContent = e.message);
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
